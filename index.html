@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite your legislators</title>
+<meta name="claude:search" content="A tool for Michigan school superintendents. Pick a school district from a county-grouped list to see its state House and Senate members with email addresses, then fill in a few blanks to generate personalized invitation letters asking legislators to visit and see personalized learning. Letters can be copied or opened in an email app. Similar to a legislator lookup combined with a mail-merge form letter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a22);--ink:light-dark(#15232d,#e6eef3);--soft:light-dark(#566874,#9fb2bf);
+--lake:#0d5687;--lake2:light-dark(#e5f0f7,#16303f);--line:light-dark(#d5e1e8,#28404f);
+--cherry:light-dark(#c4122f,#ff6b7f);--paper:light-dark(#ffffff,#f7f5ef);--paperink:#1d2329;
+--blank:light-dark(#fff1b8,#5c4a00);--field:light-dark(#ffffff,#122431)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:2px}
+
+header{background:var(--lake);color:#fff;padding:28px 20px 36px}
+.wrap{max-width:1240px;margin:0 auto}
+.brand{display:flex;gap:10px;align-items:center;font-weight:600;opacity:.92;margin-bottom:22px;font-size:15px}
+.brand svg{flex:none}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.02em;max-width:17ch}
+header p{max-width:62ch;margin:14px 0 26px;font-size:17px;color:#d8e8f3}
+header p a{color:#fff}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;background:#0a4570;padding:16px;border-radius:6px;max-width:900px}
+.pick label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:#d8e8f3}
+.pick input,.pick select{width:100%;min-height:48px;border:0;border-radius:4px;padding:10px 12px;background:#fff;color:#15232d}
+@media(max-width:640px){.pick{grid-template-columns:minmax(0,1fr)}}
+
+main{padding:0 20px 60px}
+.step{display:flex;gap:14px;align-items:baseline;margin:40px 0 16px}
+.step b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cherry);color:#fff;font-size:16px;font-weight:700;transform:translateY(4px)}
+.step h2{font-size:26px;font-weight:700}
+.step p{margin:4px 0 0;color:var(--soft)}
+.empty{border:2px dashed var(--line);border-radius:6px;padding:28px;color:var(--soft);text-align:center}
+
+.dinfo{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:14px}
+.dinfo h3{font-size:22px}
+.dinfo span{color:var(--soft)}
+.legs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.leg{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;border:1px solid var(--line);border-left:6px solid var(--lake);border-radius:4px;padding:14px 16px;background:var(--bg);cursor:pointer}
+.leg.sen{border-left-color:var(--cherry)}
+.leg input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--lake);grid-row:span 4}
+.leg .who{font-weight:700;font-size:18px;line-height:1.25}
+.leg .meta{color:var(--soft);font-size:14px}
+.leg .mail{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:15px}
+.leg .mail a{overflow-wrap:anywhere;font-weight:500}
+.leg .share{font-size:13px;color:var(--soft)}
+.disc{border-left:6px solid var(--cherry);background:var(--lake2);border-radius:4px;padding:12px 16px;margin:0 0 14px;max-width:900px}
+.disc b{display:block;margin-bottom:2px}
+.disc p{margin:0;font-size:15px}
+.tag{font-size:12px;font-weight:700;color:#fff;background:var(--cherry);border-radius:3px;padding:2px 7px;font-family:'Public Sans',sans-serif}
+.flag{font-size:13px;background:var(--lake2);border-radius:4px;padding:6px 8px;margin-top:4px;grid-column:2}
+.mini{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:3px 9px;font-size:13px;cursor:pointer;min-height:30px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.btn{min-height:44px;border:0;border-radius:4px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--lake);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.hot{background:var(--cherry)}
+.note{font-size:14px;color:var(--soft)}
+
+.compose{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+@media(max-width:900px){.compose{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+form label{display:grid;gap:5px;font-weight:600;font-size:14px}
+form label small{font-weight:400;color:var(--soft)}
+form input,form select,form textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:4px;padding:9px 11px;background:var(--field)}
+form textarea{min-height:110px;resize:vertical;line-height:1.45}
+
+.letters{position:sticky;top:16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:6px 12px;cursor:pointer;font-size:14px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--lake);color:#fff;border-color:var(--lake)}
+.paper{background:var(--paper);color:var(--paperink);border:1px solid var(--line);border-radius:4px;box-shadow:0 18px 40px -24px rgba(13,86,135,.45);padding:clamp(18px,4vw,40px);font:17px/1.6 "Newsreader",Georgia,serif}
+.paper .hd{font:14px/1.5 "Public Sans",sans-serif;border-bottom:1px solid #e2e2dc;padding-bottom:12px;margin-bottom:18px;color:#46525c;display:grid;gap:2px}
+.paper .hd b{color:#1d2329;font-weight:600}
+.paper .body{white-space:pre-wrap;overflow-wrap:anywhere}
+.paper mark{background:var(--blank);color:inherit;border-radius:3px;padding:0 3px}
+:root[data-theme=dark] .paper mark{background:#ffe27a}
+.status{min-height:24px;font-size:14px;font-weight:600;color:var(--lake)}
+:root[data-theme=dark] .status{color:#8fc8ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .status{color:#8fc8ef}:root:not([data-theme=light]) .paper mark{background:#ffe27a}}
+
+footer{border-top:1px solid var(--line);padding:24px 20px 40px;color:var(--soft);font-size:14px}
+footer p{max-width:80ch;margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand">
+   <span>For MiCoOp school districts and the 2027 Michigan Legislature</span>
+  </div>
+  <h1>Invite your legislators to see personalized learning</h1>
+  <p>Find the state senators and representatives who serve your school district, then write each of them a ready-to-send invitation to visit your schools. Built for superintendents in the <a href="https://mi-coop.com">MiCoOp network</a> of student-centered districts.</p>
+  <div class="pick">
+   <div><label for="filter">Search districts</label><input id="filter" type="search" placeholder="Type a district or county" autocomplete="off"></div>
+   <div><label for="district">School district, grouped by county</label><select id="district"><option value="">Choose your school district</option></select></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="step"><b>1</b><div><h2>Your legislators</h2><p>Everyone whose House or Senate district includes part of your school district.</p></div></div>
+ <section id="legs"><div class="empty">Choose your school district above to see its legislators.</div></section>
+
+ <div class="step"><b>2</b><div><h2>Fill in the blanks</h2><p>Your details fill every letter. Highlighted spots in the preview are still blank.</p></div></div>
+ <div class="compose">
+  <form id="f" autocomplete="on">
+   <div class="row2">
+    <label>Your name<input id="sname" placeholder="Dr. Jane Smith" autocomplete="name"></label>
+    <label>Your title<input id="stitle" value="Superintendent"></label>
+   </div>
+   <label>School district name <small>Filled in when you choose a district; edit if you prefer a different name.</small><input id="dname" placeholder="Your district's name"></label>
+   <div class="row2">
+    <label>Your email<input id="semail" type="email" placeholder="jsmith@district.org" autocomplete="email"></label>
+    <label>Your phone<input id="sphone" type="tel" placeholder="(269) 555-0123" autocomplete="tel"></label>
+   </div>
+   <div class="row2">
+    <label>When could they visit?<input id="when" placeholder="this February or March"></label>
+    <label>Length of the visit<select id="len"><option>about an hour</option><option selected>about 90 minutes</option><option>about two hours</option><option>half a day</option></select></label>
+   </div>
+   <label>What will a visitor see? <small>One item per line. Each becomes a bullet in the letter.</small>
+    <textarea id="see" placeholder="Students working on personalized learning plans they helped design
+Teachers coaching small groups while others work at their own pace
+A student-led conference or project showcase"></textarea></label>
+   <label>What makes your district's approach stand out? <small>Optional. A sentence or two about results, a program or a student story.</small>
+    <textarea id="stand" placeholder="Since moving to competency-based learning, our students advance when they show mastery rather than when the calendar says so."></textarea></label>
+   <label>Who should their office contact to schedule? <small>Optional. Leave blank to use your own email and phone.</small><input id="contact" placeholder="Pat Lee, executive assistant, plee@district.org"></label>
+   <label>Letter opening <small>Mentions the legislator's election or re-election.</small><select id="open"><option value="congrats" selected>Congratulate them on the new term</option><option value="plain">Skip the congratulations</option></select></label>
+  </form>
+
+  <div class="letters" id="letters">
+   <div class="step" style="margin-top:0"><b>3</b><div><h2>Copy and send</h2><p>One letter per legislator you checked.</p></div></div>
+   <div class="tabs" id="tabs" role="tablist" aria-label="Letters"></div>
+   <div id="paper"><div class="empty">Your letters appear here once you choose a district and check at least one legislator.</div></div>
+   <div class="tools" id="ltools" hidden>
+    <button class="btn" id="copyAll" type="button">Copy letter</button>
+    <a class="btn alt" id="mailto" href="#">Open in email app</a>
+    <button class="btn alt" id="copyTo" type="button">Copy address</button>
+    <button class="btn alt" id="copySub" type="button">Copy subject</button>
+   </div>
+   <div class="status" id="status" role="status" aria-live="polite"></div>
+  </div>
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><b>About the data.</b> Legislators are the members elected November 3, 2026, whose terms begin in January 2027. New members receive their official email addresses after they take office, so addresses marked Estimated are best guesses that follow each chamber's format. Check them against <a href="https://www.house.mi.gov">house.mi.gov</a> and <a href="https://senate.michigan.gov">senate.michigan.gov</a> after January 1.</p>
+  <p id="srcnote"></p>
+ </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LEG=window.LEGISLATORS||[], DIS=window.DISTRICTS||[];
+const byKey={};LEG.forEach(l=>byKey[l.chamber[0]+l.district]=l);
+const SURNAME={"Tonya Myers Phillips":"Myers Phillips","Shannon Dare Wayne":"Dare Wayne","Alicia St. Germaine":"St. Germaine"};
+const surname=n=>SURNAME[n]||n.replace(/,?\s+(Jr\.?|Sr\.?|II|III|IV)$/,'').split(/\s+/).pop();
+let cur=null, picked=new Set(), tab=0;
+
+// ---------- district dropdown ----------
+const sel=$('district');
+function fillSelect(q){
+  q=(q||'').trim().toLowerCase();
+  const keep=sel.value;
+  const groups={};
+  DIS.forEach((d,i)=>d.counties.forEach(c=>{
+    if(q&&!(d.name.toLowerCase().includes(q)||c.toLowerCase().includes(q)))return;
+    (groups[c]=groups[c]||[]).push(i);
+  }));
+  const counties=Object.keys(groups).sort();
+  sel.innerHTML='<option value="">'+(counties.length?'Choose your school district':'No districts match your search')+'</option>'+
+    counties.map(c=>'<optgroup label="'+esc(c)+' County">'+
+      groups[c].sort((a,b)=>DIS[a].name.localeCompare(DIS[b].name)).map(i=>{
+        const d=DIS[i];const other=d.counties.length>1?' (also '+d.counties.filter(x=>x!==c).join(', ')+')':'';
+        return '<option value="'+i+'">'+esc(d.name+other)+'</option>'}).join('')+'</optgroup>').join('');
+  if(keep&&[...sel.options].some(o=>o.value===keep))sel.value=keep;
+}
+fillSelect();
+$('filter').addEventListener('input',e=>{fillSelect(e.target.value);const v=new Set([...sel.options].filter(o=>o.value).map(o=>o.value));if(v.size===1){sel.value=[...v][0];choose()}});
+sel.addEventListener('change',choose);
+
+function choose(){
+  const i=sel.value;
+  if(i===''){cur=null;renderLegs();renderLetters();return}
+  cur=DIS[+i];
+  $('dname').value=cur.name;
+  picked=new Set(cur.reps.map(r=>r.k));
+  tab=0;
+  try{localStorage.setItem('mi-invite-district',cur.name)}catch(e){}
+  renderLegs();renderLetters();
+}
+
+// ---------- legislators ----------
+function shareText(r,ch){
+  if(r.p==null)return '';
+  const pct=Math.round(r.p*100);
+  if(pct>=99)return 'Represents all of your district';
+  if(pct<1)return 'Represents a small part of your district (under 1% of residents)';
+  return 'Represents about '+pct+'% of your district\u2019s residents';
+}
+function renderLegs(){
+  const box=$('legs');
+  if(!cur){box.innerHTML='<div class="empty">Choose your school district above to see its legislators.</div>';return}
+  const reps=cur.reps.map(r=>({...r,l:byKey[r.k]})).filter(r=>r.l);
+  const order=(a,b)=>(a.l.chamber>b.l.chamber?-1:a.l.chamber<b.l.chamber?1:0)||(b.p-a.p);
+  reps.sort(order);
+  const est=reps.filter(r=>r.l.confidence!=='High').length;
+  const disc=est?'<div class="disc" role="note"><b>'+(est===reps.length?'All':est)+' of these email addresses '+(est===1?'is an estimate':'are estimates')+'.</b><p>The Legislature assigns official addresses to new members after they take office in January 2027, so addresses marked Estimated follow each chamber\u2019s usual format and may not be correct. They are included so you can get started. Before sending, check them against <a href="https://www.house.mi.gov">house.mi.gov</a> or <a href="https://senate.michigan.gov">senate.michigan.gov</a>, and watch for bounced messages.</p></div>':'';
+  box.innerHTML=disc+'<div class="dinfo"><h3>'+esc(cur.name)+'</h3><span>'+esc(cur.counties.join(', '))+(cur.counties.length>1?' counties':' County')+' · '+reps.filter(r=>r.l.chamber==='Senate').length+' senator'+(reps.filter(r=>r.l.chamber==='Senate').length===1?'':'s')+', '+reps.filter(r=>r.l.chamber==='House').length+' representative'+(reps.filter(r=>r.l.chamber==='House').length===1?'':'s')+'</span></div>'+
+  '<div class="legs">'+reps.map(r=>{
+    const l=r.l,sen=l.chamber==='Senate',k=r.k;
+    const unsure=l.confidence!=='High';
+    return '<label class="leg'+(sen?' sen':'')+'"><input type="checkbox" data-k="'+k+'"'+(picked.has(k)?' checked':'')+' aria-label="Write to '+esc(l.name)+'">'+
+      '<span class="who">'+(sen?'Sen. ':'Rep. ')+esc(l.name)+'</span>'+
+      '<span class="meta">'+(sen?'Senate':'House')+' District '+l.district+' · '+esc(l.party)+' · '+esc(l.status)+'</span>'+
+      '<span class="mail"><a href="mailto:'+esc(l.email)+'">'+esc(l.email)+'</a>'+(unsure?'<span class="tag">Estimated</span>':'')+'<button type="button" class="mini" data-copy="'+esc(l.email)+'">Copy</button></span>'+
+      '<span class="share">'+esc(shareText(r))+'</span>'+
+      (unsure?'<span class="flag"><b>Why it\u2019s an estimate:</b> '+esc(l.note)+'.'+(l.alt?' If it bounces, try '+esc(l.alt)+'.':'')+'</span>':'')+
+    '</label>'}).join('')+'</div>'+
+  '<div class="tools"><button class="btn alt" type="button" id="all">Check all</button><button class="btn alt" type="button" id="none">Uncheck all</button><button class="btn alt" type="button" id="copyEmails">Copy checked addresses</button><span class="note">Tip: paste the addresses into BCC if you send one message to everyone.</span></div>';
+}
+$('legs').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?picked.add(k):picked.delete(k);tab=0;renderLetters()});
+$('legs').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.dataset.copy){e.preventDefault();copy(t.dataset.copy,'Copied '+t.dataset.copy)}
+  if(t.id==='all'){cur.reps.forEach(r=>picked.add(r.k));renderLegs();renderLetters()}
+  if(t.id==='none'){picked.clear();renderLegs();renderLetters()}
+  if(t.id==='copyEmails'){const a=selectedLegs().map(l=>l.email);a.length?copy(a.join('; '),'Copied '+a.length+' address'+(a.length===1?'':'es')):say('Check at least one legislator first.')}
+});
+
+// ---------- letters ----------
+const F=['sname','stitle','dname','semail','sphone','when','len','see','stand','contact','open'];
+const val=id=>$(id).value.trim();
+function selectedLegs(){if(!cur)return[];return cur.reps.filter(r=>picked.has(r.k)&&byKey[r.k]).sort((a,b)=>(a.k[0]<b.k[0]?1:a.k[0]>b.k[0]?-1:b.p-a.p)).map(r=>byKey[r.k])}
+// returns array of parts: strings or {blank:label} so preview can highlight
+function letter(l){
+  const B=(v,label)=>v?v:{blank:label};
+  const sen=l.chamber==='Senate',body=sen?'Michigan Senate':'Michigan House of Representatives';
+  const dist=B(val('dname'),'school district');
+  const title=val('stitle')||'Superintendent';
+  let congrats='';
+  if(val('open')==='congrats'){
+    congrats=/^Incumbent/.test(l.status)?'Congratulations on your re-election to the '+body+'. ':
+      /Returning/.test(l.status)?'Congratulations on your return to the '+body+'. ':
+      'Congratulations on your election to the '+body+'. ';
+  }
+  const items=val('see').split(/\n+/).map(s=>s.replace(/^[-*•\s]+/,'').trim()).filter(Boolean);
+  const stand=val('stand');
+  const contact=val('contact');
+  const P=[];const add=(...a)=>P.push(...a);
+  add('Dear '+(sen?'Senator ':'Representative ')+surname(l.name)+',\n\n');
+  add(congrats+'As you '+(congrats?'begin':'continue')+' your work in Lansing, I would like to invite you to visit ',dist,' and see how our schools put personalized learning at the forefront of education.\n\n');
+  add('I serve as '+title.charAt(0).toLowerCase()+title.slice(1)+' of ',dist,', which serves families in '+(sen?'Senate':'House')+' District '+l.district+'. We are a member of MiCoOp (mi-coop.com), a network of Michigan public school districts that are early adopters of student-centered learning. MiCoOp districts share ideas and resources to redesign public schools so that learning is personalized for every student.\n\n');
+  add('During a visit, you would see:\n');
+  if(items.length)items.forEach(s=>add('\u2022 '+s+'\n'));else add('\u2022 ',{blank:'what visitors will see'},'\n');
+  add('\n');
+  if(stand)add(stand.replace(/\s+$/,'')+'\n\n');
+  add('A visit takes '+val('len')+', and we would be glad to host you ',B(val('when'),'when they could visit'),', at a time that works with your legislative calendar. ');
+  if(contact)add('To schedule, please reply to this email or have your office contact '+contact.replace(/\.$/,'')+'.\n\n');
+  else add('To schedule, please reply to this email or call me at ',B(val('sphone'),'your phone'),'.\n\n');
+  add('Thank you for your service to Michigan\u2019s students and families. I hope to welcome you to ',dist,' soon.\n\n');
+  add('Sincerely,\n\n',B(val('sname'),'your name'),'\n'+title+', ',dist,'\n',B(val('semail'),'your email'),' | ',B(val('sphone'),'your phone'));
+  return P;
+}
+const subject=()=>'Invitation to visit '+(val('dname')||'our district')+': personalized learning in action';
+const plain=P=>P.map(p=>typeof p==='string'?p:'['+p.blank+']').join('');
+const html=P=>P.map(p=>typeof p==='string'?esc(p):'<mark>'+esc(p.blank)+'</mark>').join('');
+const blanks=P=>[...new Set(P.filter(p=>typeof p!=='string').map(p=>p.blank))];
+
+function renderLetters(){
+  const ls=selectedLegs();
+  $('ltools').hidden=!ls.length;
+  if(!ls.length){$('tabs').innerHTML='';$('paper').innerHTML='<div class="empty">Your letters appear here once you choose a district and check at least one legislator.</div>';return}
+  if(tab>=ls.length)tab=0;
+  $('tabs').innerHTML=ls.map((l,i)=>'<button type="button" role="tab" aria-selected="'+(i===tab)+'" data-t="'+i+'">'+(l.chamber==='Senate'?'Sen. ':'Rep. ')+esc(surname(l.name))+'</button>').join('');
+  const l=ls[tab],P=letter(l);
+  $('paper').innerHTML='<div class="paper"><div class="hd"><span><b>To:</b> '+esc(l.email)+(l.confidence!=='High'?' <span class="tag">Estimated</span>':'')+'</span>'+(l.confidence!=='High'?'<span style="color:#a10f27">This address is an estimate. Confirm it before sending'+(l.alt?', or try '+esc(l.alt)+' if it bounces':'')+'.</span>':'')+'<span><b>Subject:</b> '+esc(subject())+'</span></div><div class="body">'+html(P)+'</div></div>';
+  $('mailto').href='mailto:'+encodeURIComponent(l.email).replace('%40','@')+'?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(plain(P));
+  const b=blanks(P);
+  $('status').textContent=b.length?'Still blank: '+b.join(', ')+'.':'';
+}
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){tab=+t.dataset.t;renderLetters()}});
+$('tabs').addEventListener('keydown',e=>{const n=selectedLegs().length;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){tab=(tab+(e.key==='ArrowRight'?1:n-1))%n;renderLetters();$('tabs').querySelector('[aria-selected=true]')?.focus()}});
+F.forEach(id=>$(id).addEventListener('input',()=>{renderLetters();saveForm()}));
+$('f').addEventListener('submit',e=>e.preventDefault());
+
+const curLetter=()=>{const l=selectedLegs()[tab];return l&&{l,P:letter(l)}};
+$('copyAll').addEventListener('click',()=>{const c=curLetter();if(!c)return;const b=blanks(c.P);copy(plain(c.P),b.length?'Copied, but these are still blank: '+b.join(', ')+'.':'Copied the letter to '+c.l.name+'. Paste it into a new email.'+(c.l.confidence!=='High'?' Remember: their address is an estimate.':''))});
+$('copyTo').addEventListener('click',()=>{const c=curLetter();c&&copy(c.l.email,'Copied '+c.l.email)});
+$('copySub').addEventListener('click',()=>copy(subject(),'Copied the subject line.'));
+
+function say(t){$('status').textContent=t}
+async function copy(t,msg){
+  try{await navigator.clipboard.writeText(t);say(msg)}
+  catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();say(ok?msg:'Copy was blocked by the browser. Select the text and copy it by hand.')}
+}
+
+// ---------- remember the superintendent's details on this computer ----------
+const KEEP=['sname','stitle','semail','sphone','when','len','see','stand','contact','open'];
+function saveForm(){try{const o={};KEEP.forEach(id=>o[id]=$(id).value);localStorage.setItem('mi-invite-form',JSON.stringify(o))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem('mi-invite-form')||'null');if(o)KEEP.forEach(id=>{if(o[id]!=null)$(id).value=o[id]})}catch(e){}
+try{const n=localStorage.getItem('mi-invite-district');if(n){const i=DIS.findIndex(d=>d.name===n);if(i>=0){sel.value=String(i);choose()}}}catch(e){}
+
+$('srcnote').textContent=window.DATA_NOTE||'';
+addEventListener('claude:export',e=>e.detail.setRows('#legs',selectedLegs().map(l=>({Chamber:l.chamber,District:l.district,Name:l.name,Party:l.party,Email:l.email}))));
+renderLetters();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
